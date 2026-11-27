@@ -44,20 +44,20 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="border-t border-[var(--border-subtle)] py-14 sm:py-24"
+      className="border-t border-[var(--border-subtle)] py-10 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-7 sm:gap-8 lg:grid-cols-12">
           {/* Left: Direct Channels */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
             <div>
               <div className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                 Contact
               </div>
-              <h2 className="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+              <h2 className="mt-1.5 sm:mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
                 Get in touch
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
                 Based in Sunnyvale, CA. Open to Senior &amp; Staff Software Engineer
                 roles across backend, full-stack, cloud infrastructure, and applied AI.
               </p>

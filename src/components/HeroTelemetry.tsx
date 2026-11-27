@@ -74,15 +74,15 @@ export const HeroTelemetry: React.FC = () => {
   };
 
   return (
-    <section id="overview" className="py-10 sm:py-20 lg:py-26">
+    <section id="overview" className="py-8 sm:py-20 lg:py-26">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-7 sm:gap-12 lg:grid-cols-12">
           {/* Left: Clean Editorial Intro */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7 space-y-5"
+            className="lg:col-span-7 space-y-4 sm:space-y-5"
           >
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[var(--text-secondary)]">
               <span className="inline-flex items-center gap-2">
@@ -107,10 +107,10 @@ export const HeroTelemetry: React.FC = () => {
             </p>
 
             {/* Primary Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-[var(--text-primary)] px-5 py-2.5 sm:py-3 text-sm font-semibold text-[var(--bg-canvas)] transition hover:opacity-90"
+                className="group inline-flex items-center gap-2 rounded-xl bg-[var(--text-primary)] px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-[var(--bg-canvas)] transition hover:opacity-90"
               >
                 <span>View Selected Systems</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -118,22 +118,23 @@ export const HeroTelemetry: React.FC = () => {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 sm:py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-elevated)]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-elevated)]"
               >
                 <Mail className="h-4 w-4 text-blue-500" />
                 <span>Contact</span>
               </a>
             </div>
 
-            {/* Direct Contact Icons Row */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1 text-xs font-medium text-[var(--text-muted)]">
+            {/* Direct Contact Links: compact icons on mobile, full details on desktop */}
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 pt-1 text-xs font-medium text-[var(--text-muted)]">
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 className="inline-flex items-center gap-1.5 transition hover:text-[var(--text-primary)] cursor-pointer max-w-full"
               >
                 <Mail className="h-4 w-4 shrink-0 text-blue-500" />
-                <span className="truncate">{PROFILE.email}</span>
+                <span className="hidden sm:inline">{PROFILE.email}</span>
+                <span className="sm:hidden">{copied ? 'Copied Email' : 'Copy Email'}</span>
                 {copied ? (
                   <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
                 ) : (
@@ -156,7 +157,8 @@ export const HeroTelemetry: React.FC = () => {
                 className="inline-flex items-center gap-1.5 transition hover:text-[var(--text-primary)]"
               >
                 <Phone className="h-3.5 w-3.5 text-emerald-500" />
-                <span>{PROFILE.phone}</span>
+                <span className="hidden sm:inline">{PROFILE.phone}</span>
+                <span className="sm:hidden">Call</span>
               </a>
             </div>
           </motion.div>
@@ -168,7 +170,25 @@ export const HeroTelemetry: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-5"
           >
-            <div className="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
+            {/* Mobile: Minimal 2x2 KPI Strip without heavy card nesting */}
+            <div className="grid grid-cols-2 gap-2.5 sm:hidden">
+              {KEY_METRICS.map((item) => (
+                <div
+                  key={item.label}
+                  className="surface-card rounded-xl p-3"
+                >
+                  <div className="font-display text-xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                    {item.value}
+                  </div>
+                  <div className="text-[11px] font-medium text-[var(--text-muted)]">
+                    {item.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop/Tablet: Full Google Engineering Scale Card */}
+            <div className="hidden sm:block surface-card rounded-2xl p-6 space-y-5">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <GoogleLogo className="h-5 w-5 shrink-0" />
@@ -186,32 +206,30 @@ export const HeroTelemetry: React.FC = () => {
                 </span>
               </div>
 
-              {/* 2x2 Metrics */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 {KEY_METRICS.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 sm:p-3.5"
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
                   >
-                    <div className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                    <div className="font-display text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
                       {item.value}
                     </div>
                     <div className="mt-0.5 text-xs font-semibold text-[var(--text-secondary)]">
                       {item.label}
                     </div>
-                    <div className="mt-0.5 hidden sm:block text-[11px] text-[var(--text-muted)]">
+                    <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                       {item.sub}
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Core Stack Icons */}
               <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-3.5">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   Core Technologies
                 </div>
-                <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-5 gap-2">
                   {CORE_STACK_ICONS.map((tech) => (
                     <div
                       key={tech.name}
@@ -219,7 +237,7 @@ export const HeroTelemetry: React.FC = () => {
                       className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-2 px-1 transition hover:border-[var(--border-strong)]"
                     >
                       {tech.icon}
-                      <span className="w-full truncate text-center text-[9.5px] sm:text-[10px] font-medium text-[var(--text-muted)]">
+                      <span className="w-full truncate text-center text-[10px] font-medium text-[var(--text-muted)]">
                         {tech.name}
                       </span>
                     </div>
