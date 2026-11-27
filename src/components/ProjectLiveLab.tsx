@@ -310,7 +310,7 @@ const PipelineLab: React.FC = () => {
               transition={{ duration: 0.25 }}
               className={`flex h-9 items-center justify-center rounded-lg border font-mono-tabular text-[10px] font-bold ${
                 p.active
-                  ? 'border-cyan-500/60 bg-cyan-500/20 text-cyan-400'
+                  ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-700 dark:text-cyan-400'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
               }`}
             >

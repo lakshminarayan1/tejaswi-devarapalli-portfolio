@@ -14,10 +14,10 @@ import { CommandPalette } from './components/CommandPalette';
 export const App: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem('td-portfolio-theme');
-      return saved ? saved === 'dark' : true;
+      const saved = localStorage.getItem('td-theme-mode');
+      return saved === 'dark';
     } catch {
-      return true;
+      return false;
     }
   });
 
@@ -33,7 +33,7 @@ export const App: React.FC = () => {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('td-portfolio-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('td-theme-mode', isDark ? 'dark' : 'light');
     } catch {
       // ignore storage failure
     }
